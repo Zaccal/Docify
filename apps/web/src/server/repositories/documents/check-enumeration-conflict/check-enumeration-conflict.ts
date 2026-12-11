@@ -1,7 +1,7 @@
 import type { TransactionType } from '@Docify/db'
 import 'server-only'
 
-import type { DocumentFormSchema } from '@/features/documents/form/schemas/document-schema/document.schema'
+import type { DocumentFormSchema } from '@/features/documents/form/schemas/document-form.schema'
 import type { DocumentResult } from '@/types/document-result.type'
 
 import { findCustomerFullNameById } from './helpers/find-customer-fullName-by-id'
@@ -10,7 +10,7 @@ import { findDocumentByEnumerationAndYear } from './helpers/find-document-by-enu
 
 export async function checkEnumerationConflict(
   tx: TransactionType,
-  data: Omit<DocumentFormSchema, 'operationId'>
+  data: DocumentFormSchema
 ): Promise<DocumentResult> {
   const existing = await findDocumentByCustomerIin(tx, data.iin)
 

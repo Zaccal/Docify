@@ -1,17 +1,17 @@
 import { db } from '@Docify/db'
 
-import type { DocumentFormSchema } from '@/features/documents/form/schemas/document-schema/document.schema'
+import type { CreateDocumentInput } from '@/features/documents/create/schemas/create-document.schema'
 import { checkEnumerationConflict } from '@/server/repositories/documents/check-enumeration-conflict/check-enumeration-conflict'
 import { findDocumentById } from '@/server/repositories/documents/find-document-by-id'
 import { upsertDocument } from '@/server/repositories/documents/upsert-document'
 import { createChargeTransaction } from '@/server/repositories/transactions/create-transactions'
-import { findTransactionsByOperationIdInTransaction } from '@/server/repositories/transactions/find-transactions-by-operation-id-in-transaction'
-import type { NewOrderResult } from '@/types/document-result.type'
 import 'server-only'
 
+import { findTransactionsByOperationIdInTransaction } from '@/server/repositories/transactions/find-transactions-by-operation-id-in-transaction'
+import type { NewOrderResult } from '@/types/document-result.type'
 import { createTransactionSnapshot } from '@/utils/create-transaction-snapshot'
 
-export async function processNewOrder(data: DocumentFormSchema): Promise<NewOrderResult> {
+export async function processNewOrder(data: CreateDocumentInput): Promise<NewOrderResult> {
   const { operationId, ...rest } = data
 
   return db.transaction<NewOrderResult>(async (tx) => {

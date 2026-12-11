@@ -1,6 +1,6 @@
 import { NextResponse, type NextRequest } from 'next/server'
 
-import type { TemplateType } from '@/features/documents/form/schemas/document-schema/document.schema'
+import type { TemplateType } from '@/features/documents/form/schemas/document.schema'
 import { DEFAULT_COMPANY_TYPE, DEFAULT_TEMPLATE_TYPE } from '@/lib/constants'
 import { findDocumentById } from '@/server/repositories/documents/find-document-by-id'
 import { GenerateDocumentsController } from '@/services/documents/generate-documents'

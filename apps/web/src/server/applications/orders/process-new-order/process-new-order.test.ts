@@ -2,7 +2,7 @@ import { afterAll, beforeEach, describe, expect, mock, spyOn, test } from 'bun:t
 
 import type { TransactionType } from '@Docify/db'
 
-import { documentFormSchema } from '@/features/documents/form/schemas/document-schema/document.schema'
+import { createDocumentSchema } from '@/features/documents/create/schemas/create-document.schema'
 import type { DocumentState } from '@/features/documents/form/types/document-state.type'
 import { documentToFormValues } from '@/features/documents/utils/documents-to-form-values'
 import { restoreTransactionFromSnapshot } from '@/utils/restore-transaction-from-snapshot'
@@ -40,7 +40,7 @@ const { checkEnumerationConflict } =
 const { processNewOrder } = await import('../process-new-order/process-new-order')
 const { createDocuments } = await import('@/features/documents/create/actions/create-documents')
 
-const data = documentFormSchema.parse({
+const data = createDocumentSchema.parse({
   operationId: '00000000-0000-4000-8000-000000000001',
   company: 'XANSHA',
   pointOfSale: 'Караганда',

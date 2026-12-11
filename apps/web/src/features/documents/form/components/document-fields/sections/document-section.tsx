@@ -7,12 +7,13 @@ import { useCompanySelect } from '@/components/company-select/company-select-sto
 import { DatePicker } from '@/components/date-picker'
 import {
   documentAddressSchema,
-  pointOfSale,
-  type PointOfSale,
-  type TemplateType
-} from '@/features/documents/form/schemas/document-schema/document.schema'
+  pointOfSaleSchema,
+  type PointOfSale
+} from '@/features/documents/form/schemas/document.schema'
 import { DEFAULT_COMPANY_TYPE, DEFAULT_TEMPLATE_TYPE } from '@/lib/constants'
 
+import { DOCUMENT_FORM_DEFAULTS } from '../../../document-form.defaults'
+import { TEMPLATE_TYPE_OPTIONS } from '../../../libs/constants'
 import DocumentFieldCard from '../../document-field-card/index'
 import GenericSelect from '../../selects/generic-select'
 import { useDocumentFields } from '../document-fields-store'
@@ -21,7 +22,7 @@ export default function DocumentSection() {
   const { company } = useCompanySelect()
   const { errors, values } = useDocumentFields()
   const [selectedPointOfSale, setSelectedPointOfSale] = useState<PointOfSale | null>(
-    values?.pointOfSale ?? pointOfSale.options[1]
+    values?.pointOfSale ?? DOCUMENT_FORM_DEFAULTS.pointOfSale
   )
 
   return (
@@ -58,46 +59,37 @@ export default function DocumentSection() {
           </Field>
         </div>
         {company === DEFAULT_COMPANY_TYPE && (
-          <div className="grid grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
             <Field>
               <FieldLabel>Шаблон</FieldLabel>
               <GenericSelect
-                options={{
-                  name: 'templateType',
-                  options: [
-                    { value: 'APARTMENT', label: 'Квартирная' },
-                    { value: 'HOTEL', label: 'Гостиничный' }
-                  ] satisfies readonly { value: TemplateType; label: string }[],
-                  defaultValue: values?.templateType ?? DEFAULT_TEMPLATE_TYPE,
-                  placeholder: 'Выберите шаблон',
-                  testId: 'template-select'
-                }}
+                name="templateType"
+                options={TEMPLATE_TYPE_OPTIONS}
+                defaultValue={values?.templateType ?? DEFAULT_TEMPLATE_TYPE}
+                placeholder="Выберите шаблон"
+                testId="template-select"
               />
             </Field>
             <Field>
               <FieldLabel>Адрес документа</FieldLabel>
               <GenericSelect
                 disabled={selectedPointOfSale === 'Караганда'}
-                options={{
-                  name: 'documentAddress',
-                  options: documentAddressSchema.options,
-                  defaultValue: values?.documentAddress ?? documentAddressSchema.options[0],
-                  placeholder: 'Выберите адрес',
-                  testId: 'document-address-select'
-                }}
+                name="documentAddress"
+                options={documentAddressSchema.options}
+                defaultValue={values?.documentAddress ?? documentAddressSchema.options[0]}
+                placeholder="Выберите адрес"
+                testId="document-address-select"
               />
             </Field>
             <Field>
               <FieldLabel>Точка продаж</FieldLabel>
               <GenericSelect
                 onValueChange={setSelectedPointOfSale}
-                options={{
-                  name: 'pointOfSale',
-                  options: pointOfSale.options,
-                  defaultValue: values?.pointOfSale ?? pointOfSale.options[1],
-                  placeholder: 'Выберите точку продаж',
-                  testId: 'point-of-sale-select'
-                }}
+                name="pointOfSale"
+                options={pointOfSaleSchema.options}
+                defaultValue={values?.pointOfSale ?? pointOfSaleSchema.options[1]}
+                placeholder="Выберите точку продаж"
+                testId="point-of-sale-select"
               />
             </Field>
           </div>

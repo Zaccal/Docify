@@ -8,20 +8,24 @@ import {
   SelectValue
 } from '@Docify/ui/components/select'
 
+type SelectOption<T extends string> = T | { value: T; label: string }
+
 interface GenericSelectProps<T extends string> {
-  options: {
-    name: string
-    options: readonly (T | { value: T; label: string })[]
-    defaultValue?: T
-    placeholder?: string
-    testId?: string
-  }
+  name: string
+  options: readonly SelectOption<T>[]
+  defaultValue?: T
+  placeholder?: string
+  testId?: string
   disabled?: boolean
   onValueChange?: (value: T | null) => void
 }
 
 export default function GenericSelect<T extends string>({
-  options: { name, options, defaultValue, placeholder, testId },
+  name,
+  options,
+  defaultValue,
+  placeholder,
+  testId,
   disabled = false,
   onValueChange
 }: GenericSelectProps<T>) {

@@ -1,9 +1,6 @@
 import path from 'node:path'
 
-import type {
-  PointOfSale,
-  TemplateType
-} from '@/features/documents/form/schemas/document-schema/document.schema'
+import type { PointOfSale, TemplateType } from '@/features/documents/form/schemas/document.schema'
 import type { Company } from '@/types/company.type'
 import type { Template } from '@/types/enums/template.enum'
 
