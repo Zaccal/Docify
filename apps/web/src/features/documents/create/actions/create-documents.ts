@@ -3,26 +3,33 @@
 import { mapValues } from 'es-toolkit/compat'
 import { z } from 'zod/mini'
 
-import { documentFormSchema } from '@/features/documents/form/schemas/document-schema/document.schema'
 import { processNewOrder } from '@/server/applications/orders/process-new-order/process-new-order'
 
-import type { DocumentState, DocumentValues } from '../../form/types/document-state.type'
-import { getDocumentFormData } from '../../utils/document-formater/document-formater'
+import type { DocumentState } from '../../form/types/document-state.type'
 import { formatPostgresError } from '../../utils/format-postgres-error'
+import { parseDocumentFormData } from '../../utils/parse-document-form-data/parse-document-form-data'
+import { createDocumentSchema } from '../schemas/create-document.schema'
 
 export async function createDocuments(
   _prevState: DocumentState,
   formData: FormData
 ): Promise<DocumentState> {
-  const values = getDocumentFormData(formData) as DocumentValues
-  const result = documentFormSchema.safeParse(values)
+  const values = parseDocumentFormData(formData)
+  const result = createDocumentSchema.safeParse(values)
 
   if (!result.success) {
     const flattenedErrors = z.flattenError(result.error).fieldErrors
     const error = mapValues(flattenedErrors, (errors) =>
       errors?.length ? errors.map((e) => ({ message: e })) : undefined
     )
-    return { success: false, data: null, conflict: null, error, values }
+    return {
+      success: false,
+      data: null,
+      conflict: null,
+      error,
+      message: 'Не удалось создать документ. Проверьте правильность заполнения полей',
+      values
+    }
   }
 
   const data = result.data

@@ -7,7 +7,7 @@ import { format } from 'date-fns'
 import DocxTemplate from 'docxtemplater'
 import PizZip from 'pizzip'
 
-import type { TemplateType } from '@/features/documents/form/schemas/document-schema/document.schema'
+import type { TemplateType } from '@/features/documents/form/schemas/document.schema'
 import { DEFAULT_COMPANY_TYPE, DEFAULT_TEMPLATE_TYPE } from '@/lib/constants'
 import { fetchExcelService } from '@/services/documents/fetch-excel-service'
 import { getTemplatePath } from '@/services/documents/get-template-path'

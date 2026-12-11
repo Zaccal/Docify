@@ -1,7 +1,6 @@
 import { createContext, createElement, useContext } from 'react'
 
-import type { DocumentFormError } from '../../schemas/document-schema/document.schema'
-import type { DocumentValues } from '../../types/document-state.type'
+import type { DocumentFormError, DocumentValues } from '../../types/document-state.type'
 
 interface DocumentFieldsContextValue {
   errors?: DocumentFormError

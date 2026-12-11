@@ -1,11 +1,13 @@
 import type { DocumentResult } from '@/types/document-result.type'
+import type { FieldError } from '@/types/field-error'
 
-import type {
-  DocumentFormError,
-  DocumentFormSchema
-} from '../schemas/document-schema/document.schema'
+import type { DocumentFormSchema } from '../schemas/document-form.schema'
 
-export type DocumentValues = Partial<DocumentFormSchema>
+export type DocumentValues = Partial<Omit<DocumentFormSchema, 'documentDate'>> & {
+  documentDate?: DocumentFormSchema['documentDate'] | []
+}
+
+export type DocumentFormError = Partial<Record<keyof DocumentFormSchema, FieldError[]>>
 
 export interface DocumentState extends DocumentResult<{ documentId: string }> {
   error?: DocumentFormError

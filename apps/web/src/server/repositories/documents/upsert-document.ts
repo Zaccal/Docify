@@ -1,14 +1,11 @@
 import { eq, type TransactionType } from '@Docify/db'
 import { CustomersTable, DocumentsTable, OrganizationsTable } from '@Docify/db/schema'
 
-import type { DocumentFormSchema } from '@/features/documents/form/schemas/document-schema/document.schema'
+import type { DocumentFormSchema } from '@/features/documents/form/schemas/document-form.schema'
 import { DEFAULT_TEMPLATE_TYPE } from '@/lib/constants'
 import { getNightsCount } from '@/utils/format-document-template-data/subutils/get-nights-count/get-nights-count'
 
-export async function upsertDocument(
-  tx: TransactionType,
-  data: Omit<DocumentFormSchema, 'operationId'>
-) {
+export async function upsertDocument(tx: TransactionType, data: DocumentFormSchema) {
   const nights = getNightsCount(data.documentDate[0], data.documentDate[1])
   const totalCost = nights * data.costPerDay
 

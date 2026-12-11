@@ -1,9 +1,9 @@
 import { describe, expect, test } from 'bun:test'
 
-import { getDocumentFormData } from './document-formater'
+import { parseDocumentFormData } from './parse-document-form-data'
 
-describe('getDocumentFormData', () => {
-  test('parses dates and dynamic cells while preserving other fields', () => {
+describe('parseDocumentFormData', () => {
+  test('parses cost, dates and dynamic cells while preserving other fields', () => {
     const formData = new FormData()
     formData.set('enumeration', '0004')
     formData.set('costPerDay', '12500.50')
@@ -12,18 +12,22 @@ describe('getDocumentFormData', () => {
 
     const expected = {
       enumeration: '0004',
-      costPerDay: '12500.50',
-      documentDate: ['10.09.2026', '15.09.2026'],
+      costPerDay: 12500.5,
+      documentDate: ['10.09.2026', '15.09.2026'] satisfies [string, string],
       cellsLine: { Услуга: 'Проживание', Номер: '12' }
     }
 
-    expect(getDocumentFormData(formData)).toEqual(expected)
+    expect(parseDocumentFormData(formData)).toEqual(expected)
     expect(formData.get('documentDate')).toBe('["10.09.2026","15.09.2026"]')
     expect(formData.get('cellsLine')).toBe('{"Услуга":"Проживание","Номер":"12"}')
   })
 
   test('defaults missing dates and dynamic cells to empty collections', () => {
-    expect(getDocumentFormData(new FormData())).toEqual({ documentDate: [], cellsLine: {} })
+    expect(parseDocumentFormData(new FormData())).toEqual({
+      costPerDay: undefined,
+      documentDate: [],
+      cellsLine: {}
+    })
   })
 
   describe('documentDate', () => {
@@ -45,7 +49,8 @@ describe('getDocumentFormData', () => {
       formData.set('documentDate', value)
       formData.set('cellsLine', '{"key":"value"}')
 
-      expect(getDocumentFormData(formData)).toEqual({
+      expect(parseDocumentFormData(formData)).toEqual({
+        costPerDay: undefined,
         documentDate: [],
         cellsLine: { key: 'value' }
       })
@@ -55,7 +60,7 @@ describe('getDocumentFormData', () => {
       const formData = new FormData()
       formData.set('documentDate', JSON.stringify(['31.02.2026', 'invalid']))
 
-      expect(getDocumentFormData(formData).documentDate).toEqual(['31.02.2026', 'invalid'])
+      expect(parseDocumentFormData(formData).documentDate).toEqual(['31.02.2026', 'invalid'])
     })
   })
 
@@ -67,7 +72,8 @@ describe('getDocumentFormData', () => {
         formData.set('cellsLine', value)
         formData.set('documentDate', '["10.09.2026","15.09.2026"]')
 
-        expect(getDocumentFormData(formData)).toEqual({
+        expect(parseDocumentFormData(formData)).toEqual({
+          costPerDay: undefined,
           cellsLine: {},
           documentDate: ['10.09.2026', '15.09.2026']
         })
@@ -78,7 +84,7 @@ describe('getDocumentFormData', () => {
       const formData = new FormData()
       formData.set('cellsLine', '{}')
 
-      expect(getDocumentFormData(formData).cellsLine).toEqual({})
+      expect(parseDocumentFormData(formData).cellsLine).toEqual({})
     })
   })
 
@@ -87,6 +93,10 @@ describe('getDocumentFormData', () => {
     formData.set('documentDate', new File(['["10.09.2026","15.09.2026"]'], 'dates.json'))
     formData.set('cellsLine', new File(['{"key":"value"}'], 'cells.json'))
 
-    expect(getDocumentFormData(formData)).toEqual({ documentDate: [], cellsLine: {} })
+    expect(parseDocumentFormData(formData)).toEqual({
+      costPerDay: undefined,
+      documentDate: [],
+      cellsLine: {}
+    })
   })
 })
