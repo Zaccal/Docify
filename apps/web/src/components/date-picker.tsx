@@ -61,6 +61,7 @@ export function DatePicker({
         <Calendar
           mode="range"
           defaultMonth={date?.from}
+          endMonth={new Date(2040, 11)}
           selected={date}
           onSelect={setDate}
           locale={ru}
