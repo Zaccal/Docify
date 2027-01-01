@@ -9,7 +9,8 @@ const DOCUMENT_ADDRESSES = [
   'Сарыарка 6 кв 12',
   'Сарыарка д 14 кв 9',
   'Сарыарка д 1 кв 7',
-  'Сарыарка д 1 кв 5'
+  'Сарыарка д 1 кв 5',
+  'Сейфулина 64 кв 6'
 ] as const
 
 function checkDocumentCreated() {
@@ -152,7 +153,7 @@ describe('Create Document Flow', () => {
       it(`should create a ${template} document with the selected document address`, () => {
         const MOCK_DATA = {
           ...generateMockData(),
-          documentAddress: DOCUMENT_ADDRESSES[3]
+          documentAddress: DOCUMENT_ADDRESSES[6]
         }
 
         fillCreateDocumentForm(MOCK_DATA)
