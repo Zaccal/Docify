@@ -1,0 +1,1 @@
+ALTER TYPE "public"."document_address" ADD VALUE 'Сейфулина 64 кв 6';

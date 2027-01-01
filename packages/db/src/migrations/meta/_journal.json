@@ -239,6 +239,13 @@
       "when": 1794574837705,
       "tag": "0033_add-customer-point-of-sale",
       "breakpoints": true
+    },
+    {
+      "idx": 34,
+      "version": "7",
+      "when": 1798806828769,
+      "tag": "0034_add-seyfulina-document-address",
+      "breakpoints": true
     }
   ]
 }
