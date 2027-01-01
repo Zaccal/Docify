@@ -15,11 +15,9 @@ export interface EnumerationConflict {
   conflictingCustomer: ConflictingCustomer
 }
 
-export interface DocumentResult<T = never> {
-  success: boolean
-  data: T | null
-  conflict: EnumerationConflict | null
-}
+export type DocumentResult<T = null> =
+  | { success: true; data: T; conflict: null }
+  | { success: false; data: null; conflict: EnumerationConflict | null }
 
 export type NewOrderResult = DocumentResult<{
   document: typeof DocumentsTable.$inferSelect

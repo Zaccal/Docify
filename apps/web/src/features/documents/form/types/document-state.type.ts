@@ -9,7 +9,7 @@ export type DocumentValues = Partial<Omit<DocumentFormSchema, 'documentDate'>> &
 
 export type DocumentFormError = Partial<Record<keyof DocumentFormSchema, FieldError[]>>
 
-export interface DocumentState extends DocumentResult<{ documentId: string }> {
+export type DocumentState = DocumentResult<{ documentId: string }> & {
   error?: DocumentFormError
   message?: string
   values?: DocumentValues
