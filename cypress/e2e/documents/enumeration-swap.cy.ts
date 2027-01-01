@@ -15,7 +15,8 @@ function createDocument(data: DocumentData) {
   cy.get('[data-testid="save-btn"]').click()
   cy.wait('@documentAction').its('response.statusCode').should('eq', 200)
   checkDocumentSaved()
-  cy.get('[data-testid="reset-btn"]').click()
+  // The save notification can cover Reset until its exit animation finishes.
+  cy.get('[data-testid="reset-btn"]').click({ timeout: 10000 })
 }
 
 function loadDocument(data: DocumentData) {
