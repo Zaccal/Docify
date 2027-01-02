@@ -3,6 +3,8 @@ import { validateZip } from '../../support/document-validation'
 import { checkCreateDocumentFormValues, fillCreateDocumentForm } from '../../support/form'
 import { generateMockData } from '../../support/utils/generate-mock-data'
 
+const NEW_ADDRESS = 'Сейфулина 64 кв 6'
+
 const DOCUMENT_ADDRESSES = [
   'Сарыарка д 6 кв 1',
   'Сарыарка д 6 кв 4',
@@ -10,7 +12,7 @@ const DOCUMENT_ADDRESSES = [
   'Сарыарка д 14 кв 9',
   'Сарыарка д 1 кв 7',
   'Сарыарка д 1 кв 5',
-  'Сейфулина 64 кв 6'
+  NEW_ADDRESS
 ] as const
 
 function checkDocumentCreated() {
@@ -151,30 +153,30 @@ describe('Create Document Flow', () => {
 
     for (const template of ['APARTMENT', 'HOTEL']) {
       it(`should create a ${template} document with the selected document address`, () => {
-        const MOCK_DATA = {
+        const mockData = {
           ...generateMockData(),
-          documentAddress: DOCUMENT_ADDRESSES[6]
+          documentAddress: NEW_ADDRESS
         }
 
-        fillCreateDocumentForm(MOCK_DATA)
+        fillCreateDocumentForm(mockData)
         cy.get('[data-testid="template-select"]').click()
         cy.get(`[data-testid="template-select-item-${template}"]`).click()
         cy.get('[data-slot="select-content"]').should('not.be.visible')
         cy.get('[data-testid="document-address-select"]').click()
-        cy.get(`[data-testid="document-address-select-item-${MOCK_DATA.documentAddress}"]`).click()
+        cy.get(`[data-testid="document-address-select-item-${mockData.documentAddress}"]`).click()
         cy.get('[data-slot="select-content"]').should('not.be.visible')
         cy.get('[data-testid="document-address-select"]').should(
           'have.text',
-          MOCK_DATA.documentAddress
+          mockData.documentAddress
         )
 
         cy.get('[data-testid="save-btn"]').click()
         cy.wait('@createDocumentAction').its('response.statusCode').should('eq', 200)
         checkDocumentCreated()
 
-        const filepath = `cypress/downloads/Документы ${MOCK_DATA.fullnameClient}.zip`
+        const filepath = `cypress/downloads/Документы ${mockData.fullnameClient}.zip`
         cy.readFile(filepath, { timeout: 15000 }).should('have.length.gt', 0)
-        validateZip(filepath, MOCK_DATA)
+        validateZip(filepath, mockData)
       })
     }
 
