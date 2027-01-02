@@ -16,19 +16,15 @@ export function getTemplatePath(
   templateType: TemplateType = 'APARTMENT',
   pointOfSale: PointOfSale = 'Жанаарка'
 ) {
-  let templateDirectory = path.join(templateRoot, organization)
-
-  if (organization === 'XANSHA') {
-    const locationDirectory = pointOfSaleDirectories[pointOfSale]
-    if (!locationDirectory) {
-      throw new Error(`Invalid pointOfSale: ${pointOfSale}`)
-    }
-    templateDirectory = path.join(templateDirectory, locationDirectory)
+  if (organization !== 'XANSHA') {
+    return path.join(templateRoot, organization, template)
   }
 
-  if (templateType === 'HOTEL' && organization === 'XANSHA') {
-    templateDirectory = path.join(templateDirectory, 'HOTEL')
+  const locationDirectory = pointOfSaleDirectories[pointOfSale]
+  if (!locationDirectory) {
+    throw new Error(`Invalid pointOfSale: ${pointOfSale}`)
   }
 
-  return path.join(templateDirectory, template)
+  const hotelDirectory = templateType === 'HOTEL' ? 'HOTEL' : ''
+  return path.join(templateRoot, 'XANSHA', locationDirectory, hotelDirectory, template)
 }

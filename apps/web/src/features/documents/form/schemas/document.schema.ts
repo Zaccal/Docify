@@ -36,7 +36,8 @@ export const documentAddressSchema = z.enum([
   'Сарыарка 6 кв 12',
   'Сарыарка д 14 кв 9',
   'Сарыарка д 1 кв 7',
-  'Сарыарка д 1 кв 5'
+  'Сарыарка д 1 кв 5',
+  'Сейфулина 64 кв 6'
 ])
 
 export const documentSchema = z.object({
