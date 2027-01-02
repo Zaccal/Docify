@@ -41,7 +41,10 @@ export default function CreateDocumentPage() {
     setValues(state.values)
   }, [state.values])
 
-  async function handleCreateDocument(prevState: DocumentState, formData: FormData) {
+  async function handleCreateDocument(
+    prevState: DocumentState,
+    formData: FormData
+  ): Promise<DocumentState> {
     operationIdRef.current ??= crypto.randomUUID()
 
     formData.set('operationId', operationIdRef.current)
